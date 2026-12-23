@@ -1,13 +1,13 @@
-<script>
+<script lang="ts">
     import { marked } from 'marked';
-    let value = `Movable Type`;
+    let value = $state(`Movable Type`);
 </script>
 
-<svelte:options tag="my-text" />
+<svelte:options customElement="my-text" />
 
 <textarea bind:value={value}></textarea>
 <p>本文の入力</p>
-<div>{@html marked(value)}</div>
+<div>{@html marked.parse(value, { async: false })}</div>
 
 <style>
   textarea { width: 100%; height: 200px; }

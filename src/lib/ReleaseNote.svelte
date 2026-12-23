@@ -3,7 +3,7 @@
 </script>
 
 <!--Add this line to your web component-->
-<svelte:options tag="release-note" />
+<svelte:options customElement="release-note" />
 <div class="release-note">
   <p>{message}</p>
 </div>
