@@ -1,17 +1,15 @@
 <script lang="ts">
-  import { createEventDispatcher } from 'svelte'
-  const dispatch = createEventDispatcher()
+  let { title }: { title?: string } = $props()
   const message = 'Child Value'
 
   function sayHello() {
-    dispatch('sayHello', { message })
+    $host().dispatchEvent(new CustomEvent('sayHello', { detail: { message } }))
   }
-  export let title
 </script>
 
-<svelte:options tag="text-props" />
+<svelte:options customElement="text-props" />
 
 <div>
-  <button on:click={sayHello}>clickMe</button>
+  <button onclick={sayHello}>clickMe</button>
   Props: {title}
 </div>
